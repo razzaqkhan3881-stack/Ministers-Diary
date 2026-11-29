@@ -1,0 +1,60 @@
+@model Ministers_Diary.Models.MinisterFreeTimeViewModel
+@{
+    ViewBag.Title = "My free time";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+    var filters = new[] { "All", "Free", "Booked" };
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Dashboard", "Minister")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">My free time</h1>
+            <p class="md-topbar-sub">Added by your PA</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    <div class="md-alert-info">
+        View only. Your PA adds and updates your free time.
+    </div>
+
+    <div class="md-chip-row">
+        @foreach (var f in filters)
+        {
+            <a href="@Url.Action("FreeTime", "Minister", new { filter = f })"
+               class="md-chip @(Model.Filter == f ? "active" : "")">@f</a>
+        }
+    </div>
+
+    <p class="small text-muted mb-2">This week: <strong>@Model.FreeCount free</strong> &middot; <strong>@Model.BookedCount booked</strong></p>
+
+    @foreach (var group in Model.Slots.GroupBy(s => s.DayLabel))
+    {
+        <p class="md-section-label mt-2 mb-2">@group.Key</p>
+        foreach (var slot in group)
+        {
+            <div class="md-user-card d-flex align-items-center justify-content-between py-2">
+                <div>
+                    <div class="md-user-name">@slot.TimeRange</div>
+                    @if (!string.IsNullOrEmpty(slot.MeetingTitle))
+                    {
+                        <div class="md-user-meta">@slot.MeetingTitle</div>
+                    }
+                </div>
+                @if (slot.Status == "Free")
+                {
+                    <span class="md-badge-active">Free</span>
+                }
+                else
+                {
+                    <span class="md-tag md-tag-transferred">Booked</span>
+                }
+            </div>
+        }
+    }
+</div>
+
+@Html.Partial("_MinisterBottomNav", "Slots")

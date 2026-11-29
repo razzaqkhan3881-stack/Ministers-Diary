@@ -1,0 +1,118 @@
+@model Ministers_Diary.Models.AdminProfileViewModel
+@{
+    ViewBag.Title = "Admin Profile";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Index", "Dashboard")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Admin Profile</h1>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    @if (TempData["ProfileMessage"] != null)
+    {
+        <div class="alert alert-success py-2 px-3 small rounded-3 mb-2">@TempData["ProfileMessage"]</div>
+    }
+
+    <div class="md-profile-hero">
+        <div class="md-profile-avatar">@Model.Initials</div>
+        <h2 class="h6 fw-bold mb-1">@Model.FullName</h2>
+        <p class="small text-muted mb-2">@Model.Email</p>
+        <span class="md-badge-active">Active Account</span>
+    </div>
+
+    <div class="md-card">
+        <div class="md-info-row">
+            <span class="text-muted">Email</span>
+            <span class="fw-semibold">@Model.Email</span>
+        </div>
+        <div class="md-info-row">
+            <span class="text-muted">Role</span>
+            <span class="fw-semibold">@Model.Role</span>
+        </div>
+        <div class="md-info-row">
+            <span class="text-muted">Account status</span>
+            <span class="fw-semibold text-success">@Model.AccountStatus</span>
+        </div>
+    </div>
+
+    <button type="button" class="md-profile-btn" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+        Edit Profile
+    </button>
+
+    <button type="button" class="md-profile-btn" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+        Change Password
+    </button>
+
+    @using (Html.BeginForm("Logout", "Admin", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="md-profile-btn md-profile-btn-logout">Logout</button>
+    }
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content rounded-4 border-0 shadow">
+            @using (Html.BeginForm("EditProfile", "Admin", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-header border-0 pb-0">
+                    <h6 class="modal-title fw-bold">Edit Profile</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="md-form-label">Full name</label>
+                        <input type="text" name="fullName" value="@Model.FullName" class="md-form-control" required />
+                    </div>
+                    <div>
+                        <label class="md-form-label">Email</label>
+                        <input type="email" name="email" value="@Model.Email" class="md-form-control" required />
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">Save</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content rounded-4 border-0 shadow">
+            @using (Html.BeginForm("ChangePassword", "Admin", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-header border-0 pb-0">
+                    <h6 class="modal-title fw-bold">Change Password</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="md-form-label">Current password</label>
+                        <input type="password" name="currentPassword" class="md-form-control" required />
+                    </div>
+                    <div>
+                        <label class="md-form-label">New password</label>
+                        <input type="password" name="newPassword" class="md-form-control" required />
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">Update</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_AdminBottomNav", "Profile")

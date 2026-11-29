@@ -1,0 +1,42 @@
+@model Ministers_Diary.Models.UserFormViewModel
+@{
+    ViewBag.Title = "Edit User";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Users", "Admin")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Edit User</h1>
+            <p class="md-topbar-sub">Change user details</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    @using (Html.BeginForm("EditUser", "Admin", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.Partial("_UserAccountForm", Model)
+    }
+</div>
+
+@Html.Partial("_AdminBottomNav", "Users")
+
+@section scripts {
+    <script>
+        (function () {
+            var btn = document.getElementById('copyPwdBtn');
+            var input = document.getElementById('userPasswordInput');
+            if (btn && input && navigator.clipboard) {
+                btn.addEventListener('click', function () {
+                    navigator.clipboard.writeText(input.value);
+                    btn.textContent = 'Copied';
+                    setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+                });
+            }
+        })();
+    </script>
+}

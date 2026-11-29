@@ -1,0 +1,123 @@
+@model Ministers_Diary.Models.UserListViewModel
+@{
+    ViewBag.Title = "Users";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+    var statuses = new[] { "All", "Active", "Inactive" };
+    var roles = new[] { "All roles", "Minister", "PA", "Secretary", "Deputy" };
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Index", "Dashboard")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Users</h1>
+            <p class="md-topbar-sub">Accounts and access</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        SECURE
+    </span>
+</header>
+
+<div class="md-content">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success py-2 px-3 small rounded-3 mb-2">@TempData["SuccessMessage"]</div>
+    }
+
+    @using (Html.BeginForm("Users", "Admin", FormMethod.Get))
+    {
+        @Html.Hidden("status", Model.StatusFilter)
+        @Html.Hidden("role", Model.RoleFilter)
+        <div class="md-search-box">
+            <span class="md-search-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+            </span>
+            <input type="text" name="search" value="@Model.SearchQuery" class="md-search-input" placeholder="Search name or email..." />
+        </div>
+    }
+
+    <div class="md-chip-row">
+        @foreach (var s in statuses)
+        {
+            var isActive = string.Equals(Model.StatusFilter, s, StringComparison.OrdinalIgnoreCase);
+            <a href="@Url.Action("Users", "Admin", new { search = Model.SearchQuery, status = s, role = Model.RoleFilter })"
+               class="md-chip @(isActive ? "active" : "")">@s</a>
+        }
+    </div>
+
+    <div class="md-chip-row">
+        @foreach (var r in roles)
+        {
+            var isActive = string.Equals(Model.RoleFilter, r, StringComparison.OrdinalIgnoreCase);
+            <a href="@Url.Action("Users", "Admin", new { search = Model.SearchQuery, status = Model.StatusFilter, role = r })"
+               class="md-chip @(isActive ? "active" : "")">@r</a>
+        }
+    </div>
+
+    <div class="md-add-user-row">
+        <a href="@Url.Action("AddUser", "Admin")" class="md-btn-navy">+ Add user</a>
+    </div>
+
+    @if (Model.Users.Count == 0)
+    {
+        <div class="md-card text-center text-muted small py-4">
+            No user accounts match the current filter.
+        </div>
+    }
+    else
+    {
+        foreach (var user in Model.Users)
+        {
+            <div class="md-user-card">
+                <div class="md-user-top">
+                    <div class="md-avatar">@user.Initials</div>
+                    <div>
+                        <div class="md-user-name">@user.FullName</div>
+                        <div class="md-user-meta">@user.Role &middot; @user.Email</div>
+                    </div>
+                </div>
+                <div class="md-user-bottom">
+                    @if (user.IsActive)
+                    {
+                        <span class="md-badge-active">Active</span>
+                    }
+                    else
+                    {
+                        <span class="md-badge-inactive">Inactive</span>
+                    }
+
+                    <div class="md-icon-actions">
+                        <a href="@Url.Action("EditUser", "Admin", new { id = user.Id })" class="md-icon-btn md-icon-btn-edit" title="Edit user">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 20h9" />
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                            </svg>
+                        </a>
+
+                        @using (Html.BeginForm("ToggleStatus", "Admin", new { id = user.Id, search = Model.SearchQuery, status = Model.StatusFilter, role = Model.RoleFilter }, FormMethod.Post, new { style = "display:inline;" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="md-icon-btn md-icon-btn-toggle" title="@(user.IsActive ? "Deactivate user" : "Activate user")">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="8.5" cy="7" r="4" />
+                                    <line x1="18" y1="8" x2="23" y2="13" />
+                                    <line x1="23" y1="8" x2="18" y2="13" />
+                                </svg>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@Html.Partial("_AdminBottomNav", "Users")

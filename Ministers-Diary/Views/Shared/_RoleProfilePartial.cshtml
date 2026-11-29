@@ -1,0 +1,53 @@
+@model Ministers_Diary.Models.RoleProfileViewModel
+@{
+    var controllerName = Model.NavType;
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Dashboard", controllerName)" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">@Model.HeaderTitle</h1>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    <div class="md-profile-hero">
+        <div class="md-profile-avatar">@Model.Initials</div>
+        <h2 class="h6 fw-bold mb-1">@Model.FullName</h2>
+        <p class="small text-muted mb-2">@Model.Email</p>
+        <span class="md-badge-active">Active Account</span>
+    </div>
+
+    <div class="md-card">
+        <div class="md-info-row">
+            <span class="text-muted">Email</span>
+            <span class="fw-semibold">@Model.Email</span>
+        </div>
+        <div class="md-info-row">
+            <span class="text-muted">Role</span>
+            <span class="fw-semibold">@Model.Role</span>
+        </div>
+        <div class="md-info-row">
+            <span class="text-muted">Account status</span>
+            <span class="fw-semibold text-success">@Model.AccountStatus</span>
+        </div>
+    </div>
+
+    <button type="button" class="md-profile-btn" onclick="alert('Profile editing is managed by Cabinet Secretariat IT.')">
+        Edit Profile
+    </button>
+
+    <button type="button" class="md-profile-btn" onclick="alert('Password reset link sent to @Model.Email.')">
+        Change Password
+    </button>
+
+    @using (Html.BeginForm("Logout", controllerName, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="md-profile-btn md-profile-btn-logout">Logout</button>
+    }
+</div>
+

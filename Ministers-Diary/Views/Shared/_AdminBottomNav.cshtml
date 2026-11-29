@@ -1,0 +1,43 @@
+@model string
+@{
+    var activeTab = Model ?? "Home";
+}
+<nav class="md-bottom-nav" aria-label="Admin navigation">
+    <a href="@Url.Action("Index", "Dashboard")" class="md-nav-item @(activeTab == "Home" ? "active" : "")">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.5z" />
+        </svg>
+        <span>Home</span>
+    </a>
+    <a href="@Url.Action("Users", "Admin")" class="md-nav-item @(activeTab == "Users" ? "active" : "")">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span>Users</span>
+    </a>
+    <a href="@Url.Action("MinisterTransition", "Admin")" class="md-nav-item @(activeTab == "Ministers" ? "active" : "")">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-8h6v8" />
+        </svg>
+        <span>Ministers</span>
+    </a>
+    <a href="@Url.Action("AuditLog", "Admin")" class="md-nav-item @(activeTab == "Audit" ? "active" : "")">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <line x1="8" y1="8" x2="16" y2="8" />
+            <line x1="8" y1="12" x2="16" y2="12" />
+            <line x1="8" y1="16" x2="12" y2="16" />
+        </svg>
+        <span>Audit</span>
+    </a>
+    <a href="@Url.Action("Profile", "Admin")" class="md-nav-item @(activeTab == "Profile" ? "active" : "")">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>Profile</span>
+    </a>
+</nav>

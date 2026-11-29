@@ -1,0 +1,50 @@
+@model Ministers_Diary.Models.AlertsViewModel
+@{
+    ViewBag.Title = "Alerts";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+    var filters = new[] { "All", "Unread", "Requests" };
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Dashboard", "Secretariat")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Alerts</h1>
+            <p class="md-topbar-sub">Important notification</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    <div class="md-chip-row">
+        @foreach (var f in filters)
+        {
+            <a href="@Url.Action("Alerts", "Secretariat", new { filter = f })" class="md-chip @(Model.Filter == f ? "active" : "")">@f</a>
+        }
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <p class="md-section-label mb-0">Your updates</p>
+        <span class="small text-muted">@Model.UnreadCount unread</span>
+    </div>
+
+    @foreach (var a in Model.Alerts)
+    {
+        <div class="md-notif-card">
+            <div class="md-notif-icon">&#128276;</div>
+            <div class="flex-grow-1">
+                <div class="md-notif-text">@a.Title</div>
+                <div class="md-user-meta">@a.Message</div>
+                <div class="md-notif-time">@a.TimeLabel</div>
+            </div>
+            @if (a.IsUnread)
+            {
+                <span class="md-unread-dot"></span>
+            }
+        </div>
+    }
+</div>
+
+@Html.Partial("_SecretariatBottomNav", "Alerts")
+

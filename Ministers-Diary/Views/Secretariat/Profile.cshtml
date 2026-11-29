@@ -1,0 +1,9 @@
+@model Ministers_Diary.Models.RoleProfileViewModel
+@{
+    ViewBag.Title = "Staff Profile";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+}
+
+@Html.Partial("_RoleProfilePartial", Model)
+@Html.Partial("_SecretariatBottomNav", "Profile")
+

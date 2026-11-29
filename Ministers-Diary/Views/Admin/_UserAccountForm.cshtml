@@ -1,0 +1,56 @@
+@model Ministers_Diary.Models.UserFormViewModel
+
+<div class="md-form-card">
+    <h2 class="md-section-label mb-3">Account details</h2>
+
+    @Html.HiddenFor(m => m.Id)
+
+    <div class="md-form-group">
+        @Html.LabelFor(m => m.FullName, new { @class = "md-form-label" })
+        @Html.TextBoxFor(m => m.FullName, new { @class = "md-form-control", placeholder = "Enter full name" })
+        @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger small" })
+    </div>
+
+    <div class="md-form-group">
+        @Html.LabelFor(m => m.Email, new { @class = "md-form-label" })
+        @Html.TextBoxFor(m => m.Email, new { @class = "md-form-control", placeholder = "name@gov.pk", type = "email" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+    </div>
+
+    <div class="md-form-group">
+        @Html.LabelFor(m => m.Role, new { @class = "md-form-label" })
+        @Html.DropDownListFor(m => m.Role, Model.AvailableRoles, new { @class = "md-form-control" })
+    </div>
+
+    <div class="md-form-group">
+        @Html.LabelFor(m => m.AssignedMinister, new { @class = "md-form-label" })
+        @Html.DropDownListFor(m => m.AssignedMinister, Model.AvailableMinisters, new { @class = "md-form-control" })
+    </div>
+
+    <div class="md-form-group">
+        <div class="md-status-row">
+            <span class="md-form-label mb-0">Status</span>
+            <div class="d-flex align-items-center gap-2">
+                <span class="md-badge-active">Active</span>
+                <div class="form-check form-switch mb-0">
+                    @Html.CheckBoxFor(m => m.IsActive, new { @class = "form-check-input", role = "switch", id = "statusSwitch" })
+                </div>
+                <span class="small text-muted">Inactive</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="md-form-group mb-0">
+        @Html.LabelFor(m => m.Password, new { @class = "md-form-label" })
+        <div class="input-group">
+            @Html.TextBoxFor(m => m.Password, new { @class = "md-form-control", id = "userPasswordInput" })
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="copyPwdBtn" title="Copy password">Copy</button>
+        </div>
+        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small" })
+    </div>
+</div>
+
+<div class="md-form-actions">
+    <button type="submit" class="md-btn-save">Save</button>
+    <a href="@Url.Action("Users", "Admin")" class="md-btn-cancel">Cancel</a>
+</div>

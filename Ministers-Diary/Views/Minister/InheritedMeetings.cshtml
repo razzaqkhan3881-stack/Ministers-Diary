@@ -1,0 +1,64 @@
+@model Ministers_Diary.Models.InheritedMeetingsViewModel
+@{
+    ViewBag.Title = "Inherited meetings";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Dashboard", "Minister")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Inherited meetings</h1>
+            <p class="md-topbar-sub">Transferred from @Model.FromMinister</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    <div class="md-alert-info">
+        Admin transferred @Model.TotalCount upcoming meetings to your diary. Choose what to do with each one.
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <p class="md-section-label mb-0">Review transferred meetings</p>
+        <span class="small text-muted">@Model.ReviewedCount of @Model.TotalCount reviewed</span>
+    </div>
+
+    @foreach (var item in Model.Meetings)
+    {
+        <div class="md-user-card">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                    <div class="md-user-name">@item.Title</div>
+                    <div class="md-user-meta">@item.DateAndTime</div>
+                    <div class="md-user-meta">@item.Venue</div>
+                </div>
+                @if (item.Status != "Pending")
+                {
+                    <span class="md-badge-active">@item.Status</span>
+                }
+            </div>
+
+            @if (item.Status == "Pending")
+            {
+                <div class="d-flex gap-2 mt-2">
+                    @using (Html.BeginForm("UpdateInheritedMeeting", "Minister", new { id = item.Id, status = "Kept" }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-outline-primary rounded-pill px-3">Keep</button>
+                    }
+                    <a href="@Url.Action("ChangeMeeting", "Minister", new { id = 1 })" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Reschedule</a>
+                    @using (Html.BeginForm("UpdateInheritedMeeting", "Minister", new { id = item.Id, status = "Cancelled" }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Cancel</button>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@Html.Partial("_MinisterBottomNav", "Diary")
+

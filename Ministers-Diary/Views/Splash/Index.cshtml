@@ -1,0 +1,27 @@
+@{
+    ViewBag.Title = "Splash";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+    var loginUrl = Url.Action("Index", "Login");
+}
+
+<section class="md-splash" onclick="window.location.href='@loginUrl'">
+    @Html.Partial("_BrandEmblem", "md-splash-logo")
+    <h1 class="md-splash-title">MINISTER’S</h1>
+    <div class="md-splash-subtitle-row">
+        <span class="md-splash-line"></span>
+        <span class="md-splash-diary">DIARY</span>
+        <span class="md-splash-line"></span>
+    </div>
+    <p class="md-splash-tagline">SCHEDULE. &nbsp;MANAGE. &nbsp;LEAD.</p>
+
+    <a href="@loginUrl" class="md-splash-cta">Continue to Login</a>
+</section>
+
+@section scripts {
+    <script>
+        // Automatically transition from splash screen to login after 2.5 seconds
+        setTimeout(function () {
+            window.location.href = '@loginUrl';
+        }, 2500);
+    </script>
+}

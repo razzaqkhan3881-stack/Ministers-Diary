@@ -1,0 +1,149 @@
+@model Ministers_Diary.Models.MinisterTransitionViewModel
+@{
+    ViewBag.Title = "Minister Transition";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Index", "Dashboard")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Minister transition</h1>
+            <p class="md-topbar-sub">Change of Minister</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    <div class="md-stepper">
+        <div class="md-step @(Model.Step == 1 ? "active" : "done")">
+            <div class="md-step-circle">@(Model.Step == 1 ? "1" : "✓")</div>
+            <span>Outgoing Minister</span>
+        </div>
+        <div class="md-step @(Model.Step == 2 ? "active" : "")">
+            <div class="md-step-circle">2</div>
+            <span>Incoming Minister</span>
+        </div>
+    </div>
+
+    @if (Model.Step == 1)
+    {
+        <div class="md-user-card">
+            <div class="md-user-top mb-0">
+                <div class="md-avatar">MA</div>
+                <div>
+                    <div class="md-user-name">@Model.OutgoingName</div>
+                    <div class="md-user-meta">@Model.OutgoingPortfolio</div>
+                    <span class="@(Model.OutgoingIsActive ? "md-badge-active" : "md-badge-inactive") mt-1 d-inline-block">
+                        @(Model.OutgoingIsActive ? "ACTIVE" : "INACTIVE")
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="md-alert-warn">
+            &#9888; @Model.HeldAppointmentsCount future appointments will be held for review.
+        </div>
+
+        <div class="md-form-card">
+            <div class="md-form-group">
+                <label class="md-form-label" for="endDateInput">End date</label>
+                <input type="date" id="endDateInput" class="md-form-control" value="@Model.EndDate" />
+            </div>
+
+            <div class="md-form-group">
+                <label class="md-form-label" for="reasonSelect">Reason</label>
+                <select id="reasonSelect" class="md-form-control">
+                    <option value="Reshuffle" selected>Reshuffle</option>
+                    <option value="Retirement">Retirement</option>
+                    <option value="Resignation">Resignation</option>
+                    <option value="Reassignment">Reassignment</option>
+                </select>
+            </div>
+
+            <p class="small text-muted mb-0">
+                The outgoing diary will become read-only. Historical records are retained.
+            </p>
+        </div>
+
+        <button type="button" class="md-profile-btn md-profile-btn-logout" data-bs-toggle="modal" data-bs-target="#deactivateModal">
+            Deactivate Minister
+        </button>
+    }
+    else
+    {
+        using (Html.BeginForm("SaveIncomingMinister", "Admin", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div class="md-form-card">
+                <h2 class="md-section-label mb-3">New Minister</h2>
+
+                <div class="md-form-group">
+                    @Html.LabelFor(m => m.IncomingName, new { @class = "md-form-label" })
+                    @Html.TextBoxFor(m => m.IncomingName, new { @class = "md-form-control" })
+                </div>
+
+                <div class="md-form-group">
+                    @Html.LabelFor(m => m.IncomingPortfolio, new { @class = "md-form-label" })
+                    @Html.TextBoxFor(m => m.IncomingPortfolio, new { @class = "md-form-control" })
+                </div>
+
+                <div class="md-form-group">
+                    @Html.LabelFor(m => m.IncomingEmail, new { @class = "md-form-label" })
+                    @Html.TextBoxFor(m => m.IncomingEmail, new { @class = "md-form-control", type = "email" })
+                </div>
+
+                <div class="md-form-group mb-0">
+                    @Html.LabelFor(m => m.StartDate, new { @class = "md-form-label" })
+                    @Html.TextBoxFor(m => m.StartDate, new { @class = "md-form-control", type = "date" })
+                </div>
+            </div>
+
+            <button type="submit" class="md-btn-save w-100">Continue</button>
+        }
+    }
+</div>
+
+<!-- Deactivate Confirmation Modal -->
+<div class="modal fade" id="deactivateModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content rounded-4 border-0 shadow p-2">
+            @using (Html.BeginForm("DeactivateMinister", "Admin", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="endDate" id="modalEndDate" value="@Model.EndDate" />
+                <input type="hidden" name="reason" id="modalReason" value="@Model.Reason" />
+                <div class="modal-body text-start">
+                    <div class="text-danger mb-2 fs-5">&#9888;</div>
+                    <h6 class="fw-bold mb-2">Deactivate @Model.OutgoingName?</h6>
+                    <p class="small text-muted mb-3">
+                        The account will no longer sign in. The diary becomes read-only. Future appointments are held for review, not deleted.
+                    </p>
+                    <div class="md-form-actions">
+                        <button type="button" class="md-btn-cancel" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger rounded-3 fw-bold">Deactivate</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_AdminBottomNav", "Ministers")
+
+@section scripts {
+    <script>
+        (function () {
+            var modal = document.getElementById('deactivateModal');
+            if (modal) {
+                modal.addEventListener('show.bs.modal', function () {
+                    var ed = document.getElementById('endDateInput');
+                    var rs = document.getElementById('reasonSelect');
+                    if (ed) document.getElementById('modalEndDate').value = ed.value;
+                    if (rs) document.getElementById('modalReason').value = rs.value;
+                });
+            }
+        })();
+    </script>
+}

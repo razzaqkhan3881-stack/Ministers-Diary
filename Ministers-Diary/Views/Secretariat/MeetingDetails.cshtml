@@ -1,0 +1,55 @@
+@model Ministers_Diary.Models.SecretariatMeetingItem
+@{
+    ViewBag.Title = "Meeting details";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+    var tagClass = Model.Status == "Accepted" ? "md-tag-confirmed" :
+                   (Model.Status == "Cancelled" ? "md-tag-cancelled" :
+                   (Model.Status == "Rescheduled" ? "md-tag-pending" : "md-tag-transferred"));
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Schedule", "Secretariat")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Meeting details</h1>
+            <p class="md-topbar-sub">Read-only</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    <div class="md-card">
+        <div class="d-flex align-items-center gap-3">
+            <div class="md-date-box">
+                <span class="md-date-day">@Model.DayNumber</span>
+                <span class="md-date-month">@Model.MonthShort</span>
+            </div>
+            <div>
+                <span class="md-tag @tagClass mb-1">@Model.Status</span>
+                <div class="md-user-name">@Model.Title</div>
+                <div class="md-user-meta">@Model.TimeAndVenue</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="md-card">
+        <div class="md-info-row"><span class="text-muted">Date</span><span class="fw-semibold">@Model.FullDate</span></div>
+        <div class="md-info-row"><span class="text-muted">Time</span><span class="fw-semibold">@Model.TimeRange</span></div>
+        <div class="md-info-row"><span class="text-muted">Venue</span><span class="fw-semibold">@Model.Venue</span></div>
+        <div class="md-info-row"><span class="text-muted">With</span><span class="fw-semibold">@Model.WithPerson</span></div>
+        <div class="md-info-row"><span class="text-muted">Scheduled by</span><span class="fw-semibold text-end">@Model.ScheduledBy</span></div>
+        <div class="pt-2">
+            <div class="text-muted small mb-1">Notes</div>
+            <div class="small">@Model.Notes</div>
+        </div>
+    </div>
+
+    <div class="md-alert-info text-center mb-2">
+        &#128274; View only. Changes are made by the PA.
+    </div>
+    <p class="small text-muted text-center mb-0">Official record &middot; Office of the Federal Minister</p>
+</div>
+
+@Html.Partial("_SecretariatBottomNav", "Schedule")
+

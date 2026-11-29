@@ -1,0 +1,61 @@
+@model Ministers_Diary.Models.PaRequestMeetingViewModel
+@{
+    ViewBag.Title = "Meet another minister";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Dashboard", "PA")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Meet another minister</h1>
+            <p class="md-topbar-sub">Request a free slot from their PA</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    @using (Html.BeginForm("RequestMeeting", "PA", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="md-form-card">
+            <label class="md-form-label">Minister</label>
+            @Html.DropDownListFor(m => m.TargetMinister, new[]
+            {
+                new SelectListItem { Text = "Hon. Minister X · Ministry of Energy", Value = "Hon. Minister X · Ministry of Energy" },
+                new SelectListItem { Text = "Hon. Minister Y · Ministry of Finance", Value = "Hon. Minister Y · Ministry of Finance" }
+            }, new { @class = "md-form-control" })
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <p class="md-section-label mb-0">Free slots of Minister X</p>
+            <span class="small text-muted">1 hour needed</span>
+        </div>
+
+        foreach (var slot in Model.TargetFreeSlots)
+        {
+            <label class="md-user-card d-block" style="cursor:pointer;">
+                <div class="d-flex align-items-center gap-3">
+                    <input type="radio" name="SelectedSlotId" value="@slot.Id" @(slot.Id == Model.SelectedSlotId ? "checked" : "") />
+                    <div>
+                        <div class="md-user-name">@slot.DayLabel</div>
+                        <div class="md-user-meta">@slot.TimeRange</div>
+                    </div>
+                </div>
+            </label>
+        }
+
+        <div class="md-form-card">
+            <label class="md-form-label">Purpose</label>
+            @Html.TextBoxFor(m => m.Purpose, new { @class = "md-form-control" })
+            <p class="small text-muted mt-2 mb-0">Minister X's PA will confirm or reject your request.</p>
+        </div>
+
+        <button type="submit" class="md-btn-save w-100">&#10148; Send request</button>
+    }
+</div>
+
+@Html.Partial("_PABottomNav", "Schedule")
+

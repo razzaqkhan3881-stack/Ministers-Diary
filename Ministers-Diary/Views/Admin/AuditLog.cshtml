@@ -1,0 +1,108 @@
+@model Ministers_Diary.Models.AuditLogViewModel
+@{
+    ViewBag.Title = "Audit Log";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+    var categories = new[] { "All", "User", "Meetings", "Changeover" };
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Index", "Dashboard")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Audit log</h1>
+            <p class="md-topbar-sub">Official activity records</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    @using (Html.BeginForm("AuditLog", "Admin", FormMethod.Get))
+    {
+        <input type="hidden" name="category" value="@Model.CategoryFilter" />
+        <div class="md-search-box">
+            <span class="md-search-icon">&#128269;</span>
+            <input type="text" name="search" value="@Model.SearchQuery" class="md-search-input" placeholder="Search action or record..." />
+        </div>
+    }
+
+    <div class="md-chip-row">
+        @foreach (var cat in categories)
+        {
+            <a href="@Url.Action("AuditLog", "Admin", new { search = Model.SearchQuery, category = cat })"
+               class="md-chip @(Model.CategoryFilter == cat ? "active" : "")">@cat</a>
+        }
+    </div>
+
+    @foreach (var entry in Model.Entries)
+    {
+        <div class="md-user-card audit-item" style="cursor:pointer;"
+             data-bs-toggle="modal" data-bs-target="#auditEntryModal"
+             data-action="@entry.Action"
+             data-user="@entry.UserName"
+             data-role="@entry.UserRole"
+             data-time="@entry.DateAndTime"
+             data-record="@entry.AffectedRecord"
+             data-old="@entry.OldValue"
+             data-new="@entry.NewValue"
+             data-device="@entry.Device"
+             data-ip="@entry.IpAddress">
+            <div class="d-flex align-items-start justify-content-between gap-2">
+                <div>
+                    <div class="md-user-name">@entry.Action</div>
+                    <div class="md-user-meta">@entry.Summary</div>
+                    <div class="md-user-meta mt-1">By Admin &middot; @entry.DateAndTime</div>
+                </div>
+                <span class="md-tag md-tag-transferred">@entry.RoleBadge</span>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Audit Entry Detail Modal -->
+<div class="modal fade" id="auditEntryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 pb-1">
+                <h6 class="modal-title fw-bold">Audit entry</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body pt-1 small">
+                <div class="md-info-row"><span class="text-muted">Action</span><span class="fw-semibold" id="aeAction"></span></div>
+                <div class="md-info-row"><span class="text-muted">User</span><span class="fw-semibold" id="aeUser"></span></div>
+                <div class="md-info-row"><span class="text-muted">Role</span><span class="fw-semibold" id="aeRole"></span></div>
+                <div class="md-info-row"><span class="text-muted">Date and time</span><span class="fw-semibold" id="aeTime"></span></div>
+                <div class="md-info-row"><span class="text-muted">Affected record</span><span class="fw-semibold text-end" id="aeRecord"></span></div>
+                <div class="md-info-row"><span class="text-muted">Old value</span><span class="fw-semibold" id="aeOld"></span></div>
+                <div class="md-info-row"><span class="text-muted">New value</span><span class="fw-semibold" id="aeNew"></span></div>
+                <div class="md-info-row"><span class="text-muted">Device</span><span class="fw-semibold" id="aeDevice"></span></div>
+                <div class="md-info-row"><span class="text-muted">IP address</span><span class="fw-semibold" id="aeIp"></span></div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="md-btn-cancel w-100" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_AdminBottomNav", "Audit")
+
+@section scripts {
+    <script>
+        (function () {
+            document.querySelectorAll('.audit-item').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    document.getElementById('aeAction').textContent = card.getAttribute('data-action');
+                    document.getElementById('aeUser').textContent = card.getAttribute('data-user');
+                    document.getElementById('aeRole').textContent = card.getAttribute('data-role');
+                    document.getElementById('aeTime').textContent = card.getAttribute('data-time');
+                    document.getElementById('aeRecord').textContent = card.getAttribute('data-record');
+                    document.getElementById('aeOld').textContent = card.getAttribute('data-old');
+                    document.getElementById('aeNew').textContent = card.getAttribute('data-new');
+                    document.getElementById('aeDevice').textContent = card.getAttribute('data-device');
+                    document.getElementById('aeIp').textContent = card.getAttribute('data-ip');
+                });
+            });
+        })();
+    </script>
+}

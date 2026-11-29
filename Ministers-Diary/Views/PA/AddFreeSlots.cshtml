@@ -1,0 +1,84 @@
+@model Ministers_Diary.Models.PaAddFreeSlotsViewModel
+@{
+    ViewBag.Title = "Add free slots";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+    var weekDays = new[]
+    {
+        new { Name = "Mon", Num = "05" },
+        new { Name = "Tue", Num = "06" },
+        new { Name = "Wed", Num = "07" },
+        new { Name = "Thu", Num = "08" },
+        new { Name = "Fri", Num = "09" }
+    };
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("SharedDiary", "PA")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Add free slots</h1>
+            <p class="md-topbar-sub">For Hon. M. Qureshi</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    <div class="md-week-strip">
+        @foreach (var d in weekDays)
+        {
+            <a href="@Url.Action("AddFreeSlots", "PA", new { day = d.Num })" class="md-week-day @(Model.SelectedDay == d.Num ? "active" : "")">
+                <div class="md-week-day-name">@d.Name</div>
+                <div class="md-week-day-num">@d.Num</div>
+            </a>
+        }
+    </div>
+
+    @using (Html.BeginForm("AddFreeSlots", "PA", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.SelectedDay)
+
+        <div class="md-form-card">
+            <div class="md-section-label mb-2">Monday, 5 October 2026</div>
+            <div class="row g-2 mb-3">
+                <div class="col-6">
+                    <label class="md-form-label">Starts</label>
+                    <input type="time" name="StartTime" value="@Model.StartTime" class="md-form-control" />
+                </div>
+                <div class="col-6">
+                    <label class="md-form-label">Ends</label>
+                    <input type="time" name="EndTime" value="@Model.EndTime" class="md-form-control" />
+                </div>
+            </div>
+
+            <label class="md-form-label">Repeat</label>
+            <div class="md-chip-row mb-3">
+                <span class="md-chip active">Once</span>
+                <span class="md-chip">Daily</span>
+                <span class="md-chip">Weekdays</span>
+            </div>
+
+            <button type="submit" name="submitAction" value="add" class="md-profile-btn mb-0">+ Add to list</button>
+        </div>
+
+        <p class="md-section-label">Slots to publish (@Model.DraftSlots.Count)</p>
+        foreach (var s in Model.DraftSlots)
+        {
+            <div class="md-user-card d-flex align-items-center justify-content-between py-2">
+                <div>
+                    <div class="md-user-name">@s.DayLabel</div>
+                    <div class="md-user-meta">@s.TimeRange</div>
+                </div>
+                <span class="text-muted">&times;</span>
+            </div>
+        }
+
+        <button type="submit" name="submitAction" value="publish" class="md-btn-save w-100 mt-2">
+            &#10003; Publish slots
+        </button>
+    }
+</div>
+
+@Html.Partial("_PABottomNav", "Diary")
+

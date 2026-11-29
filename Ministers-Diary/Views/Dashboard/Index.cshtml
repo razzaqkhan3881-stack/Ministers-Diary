@@ -1,0 +1,161 @@
+@model Ministers_Diary.Models.AdminDashboardViewModel
+@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+}
+
+<header class="md-topbar">
+    <div>
+        <h1 class="md-topbar-title">Admin Dashboard</h1>
+    </div>
+    <a href="#notifications" class="md-bell-btn" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+        @if (Model.UnreadNotificationsCount > 0)
+        {
+            <span class="md-bell-badge">@Model.UnreadNotificationsCount</span>
+        }
+    </a>
+</header>
+
+<div class="md-content">
+    <h2 class="md-hello-title">Hello, @Model.AdminName</h2>
+    <p class="md-hello-sub">System overview</p>
+
+    <div class="md-stats-grid">
+        <a href="@Url.Action("Users", "Admin")" class="md-stat-card text-decoration-none">
+            <div class="md-stat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                </svg>
+            </div>
+            <div>
+                <div class="md-stat-value">@Model.TotalUsers</div>
+                <div class="md-stat-label">Total users</div>
+            </div>
+        </a>
+
+        <a href="@Url.Action("Users", "Admin", new { status = "Active" })" class="md-stat-card text-decoration-none">
+            <div class="md-stat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="8.5" cy="7" r="4" />
+                    <polyline points="17 11 19 13 23 9" />
+                </svg>
+            </div>
+            <div>
+                <div class="md-stat-value">@Model.ActiveUsers</div>
+                <div class="md-stat-label">Active</div>
+            </div>
+        </a>
+
+        <a href="@Url.Action("Users", "Admin", new { status = "Inactive" })" class="md-stat-card text-decoration-none">
+            <div class="md-stat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="8.5" cy="7" r="4" />
+                    <line x1="18" y1="8" x2="23" y2="13" />
+                    <line x1="23" y1="8" x2="18" y2="13" />
+                </svg>
+            </div>
+            <div>
+                <div class="md-stat-value">@Model.InactiveUsers</div>
+                <div class="md-stat-label">Inactive</div>
+            </div>
+        </a>
+
+        <div class="md-stat-card">
+            <div class="md-stat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+            </div>
+            <div>
+                <div class="md-stat-value">@Model.DiaryCount</div>
+                <div class="md-stat-label">Diary</div>
+            </div>
+        </div>
+    </div>
+
+    <p class="md-section-label">Quick actions</p>
+    <div class="md-card">
+        <a href="@Url.Action("AddUser", "Admin")" class="md-action-item">
+            <div class="md-action-left">
+                <div class="md-action-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="8.5" cy="7" r="4" />
+                        <line x1="20" y1="8" x2="20" y2="14" />
+                        <line x1="17" y1="11" x2="23" y2="11" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="md-action-title">Add new user</div>
+                    <div class="md-action-sub">Set up an official account and role</div>
+                </div>
+            </div>
+            <span class="text-muted">&rsaquo;</span>
+        </a>
+
+        <a href="@Url.Action("SetupDiary", "Admin")" class="md-action-item">
+            <div class="md-action-left">
+                <div class="md-action-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="md-action-title">Create diary</div>
+                    <div class="md-action-sub">Link a Minister and office team</div>
+                </div>
+            </div>
+            <span class="text-muted">&rsaquo;</span>
+        </a>
+
+        <a href="@Url.Action("MinisterTransition", "Admin")" class="md-action-item">
+            <div class="md-action-left">
+                <div class="md-action-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="17 1 21 5 17 9" />
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                        <polyline points="7 23 3 19 7 15" />
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="md-action-title">Minister changeover</div>
+                    <div class="md-action-sub">Transfer meetings, archive old data</div>
+                </div>
+            </div>
+            <span class="text-muted">&rsaquo;</span>
+        </a>
+    </div>
+
+    <div id="notifications">
+        @foreach (var item in Model.Notifications)
+        {
+            <div class="md-notif-card">
+                <div class="md-notif-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    </svg>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="md-notif-text">@item.Title</div>
+                    <div class="md-notif-time">@item.TimeAgo</div>
+                </div>
+                @if (item.IsUnread)
+                {
+                    <span class="md-unread-dot" title="Unread"></span>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@Html.Partial("_AdminBottomNav", "Home")

@@ -1,0 +1,47 @@
+@{
+    ViewBag.Title = "Meeting overridden";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Alerts", "Minister")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Meeting overridden</h1>
+            <p class="md-topbar-sub">Cabinet meeting</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    <div class="md-alert-warn">
+        &#9888; A Cabinet meeting replaced your meeting at this time.
+    </div>
+
+    <div class="md-card">
+        <span class="md-tag md-tag-transferred mb-2">Cabinet</span>
+        <div class="md-user-name mb-1">Federal Cabinet meeting</div>
+        <div class="md-user-meta">&#128197; Tue, 6 Oct 2026 &middot; 10:00–12:00</div>
+        <div class="md-user-meta mt-1">&#128205; Cabinet Room, Islamabad</div>
+    </div>
+
+    <p class="md-section-label">Your overridden meeting</p>
+    <div class="md-card">
+        <span class="md-tag md-tag-cancelled mb-2">Overridden</span>
+        <div class="md-user-name mb-1">Energy sector update</div>
+        <div class="md-user-meta">6 Oct &middot; 10:00–11:00 &middot; Committee Room 1</div>
+    </div>
+
+    <p class="small text-muted mb-3">Your PA will inform the attendee. You can pick a new time.</p>
+
+    <a href="@Url.Action("ChangeMeeting", "Minister", new { id = 1 })" class="md-profile-btn" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;">
+        &#128197; Pick a new time
+    </a>
+    <a href="@Url.Action("Dashboard", "Minister")" class="md-btn-save d-block text-center text-decoration-none">
+        &#10003; Acknowledge
+    </a>
+</div>
+
+@Html.Partial("_MinisterBottomNav", "Alerts")
+

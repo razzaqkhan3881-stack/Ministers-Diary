@@ -1,0 +1,26 @@
+## Ignore Visual Studio temporary files, build results, and NuGet packages
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+
+# NuGet Packages
+packages/
+!packages/repositories.config
+!packages/build/
+*.nupkg
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userprefs

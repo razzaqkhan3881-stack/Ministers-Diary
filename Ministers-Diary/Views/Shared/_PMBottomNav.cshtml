@@ -1,0 +1,33 @@
+@model string
+@{
+    var activeTab = Model ?? "Home";
+}
+<nav class="md-bottom-nav" style="grid-template-columns: repeat(4, 1fr);" aria-label="PM navigation">
+    <a href="@Url.Action("Dashboard", "PM")" class="md-nav-item @(activeTab == "Home" ? "active" : "")">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.5z" />
+        </svg>
+        <span>Home</span>
+    </a>
+    <a href="@Url.Action("CreateCabinet", "PM")" class="md-nav-item @(activeTab == "Cabinet" ? "active" : "")">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-8h6v8" />
+        </svg>
+        <span>Cabinet</span>
+    </a>
+    <a href="@Url.Action("CabinetDetails", "PM", new { id = 1 })" class="md-nav-item @(activeTab == "Alerts" ? "active" : "")">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+        <span>Alerts</span>
+    </a>
+    <a href="@Url.Action("Profile", "PM")" class="md-nav-item @(activeTab == "Profile" ? "active" : "")">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>Profile</span>
+    </a>
+</nav>
+

@@ -1,0 +1,61 @@
+@model Ministers_Diary.Models.PmCabinetDetailsViewModel
+@{
+    ViewBag.Title = "Cabinet meeting";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Dashboard", "PM")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Cabinet meeting</h1>
+            <p class="md-topbar-sub">Created by the PM office</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    @if (TempData["PmMessage"] != null)
+    {
+        <div class="alert alert-success py-2 px-3 small rounded-3 mb-2">@TempData["PmMessage"]</div>
+    }
+
+    <div class="md-card">
+        <div class="d-flex align-items-center gap-3">
+            <div class="md-date-box">
+                <span class="md-date-day">@Model.Meeting.DayNumber</span>
+                <span class="md-date-month">@Model.Meeting.MonthShort</span>
+            </div>
+            <div>
+                <span class="md-tag md-tag-transferred mb-1">Cabinet</span>
+                <div class="md-user-name">@Model.Meeting.Title</div>
+                <div class="md-user-meta">@Model.Meeting.TimeRange &middot; @Model.Meeting.Venue</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="md-card">
+        <div class="md-info-row"><span class="text-muted">Date</span><span class="fw-semibold">@Model.Meeting.FullDate</span></div>
+        <div class="md-info-row"><span class="text-muted">Time</span><span class="fw-semibold">@Model.Meeting.TimeRange</span></div>
+        <div class="md-info-row"><span class="text-muted">Venue</span><span class="fw-semibold">@Model.Meeting.Venue</span></div>
+        <div class="md-info-row"><span class="text-muted">Attendees</span><span class="fw-semibold">@Model.Meeting.AttendeesLabel</span></div>
+    </div>
+
+    <p class="md-section-label">Overridden meetings (@Model.OverriddenMeetings.Count)</p>
+    @foreach (var item in Model.OverriddenMeetings)
+    {
+        <div class="md-user-card d-flex align-items-center justify-content-between py-2">
+            <div>
+                <div class="md-user-name">@item.Title</div>
+                <div class="md-user-meta">@item.MinisterAndTime</div>
+            </div>
+            <span class="md-tag md-tag-cancelled">Overridden</span>
+        </div>
+    }
+
+    <p class="small text-muted text-center mt-2 mb-0">Ministers, PAs and Secretaries have been alerted.</p>
+</div>
+
+@Html.Partial("_PMBottomNav", "Alerts")
+

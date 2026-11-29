@@ -1,0 +1,115 @@
+@model Ministers_Diary.Models.PmCreateCabinetViewModel
+@{
+    ViewBag.Title = "Create Cabinet meeting";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Dashboard", "PM")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Create Cabinet meeting</h1>
+            <p class="md-topbar-sub">Overrides ministers' meetings</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    @using (Html.BeginForm("CreateCabinet", "PM", FormMethod.Post, new { id = "cabinetForm" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="md-form-card">
+            <div class="md-form-group">
+                <label class="md-form-label">Title</label>
+                @Html.TextBoxFor(m => m.Title, new { @class = "md-form-control" })
+            </div>
+
+            <div class="md-form-group">
+                <label class="md-form-label">Date</label>
+                @Html.TextBoxFor(m => m.Date, new { @class = "md-form-control", type = "date" })
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-6">
+                    <label class="md-form-label">Starts</label>
+                    @Html.TextBoxFor(m => m.StartTime, new { @class = "md-form-control", type = "time" })
+                </div>
+                <div class="col-6">
+                    <label class="md-form-label">Ends</label>
+                    @Html.TextBoxFor(m => m.EndTime, new { @class = "md-form-control", type = "time" })
+                </div>
+            </div>
+
+            <div class="md-form-group">
+                <label class="md-form-label">Venue</label>
+                @Html.TextBoxFor(m => m.Venue, new { @class = "md-form-control" })
+            </div>
+
+            <div class="md-form-group">
+                <label class="md-form-label">Attendees</label>
+                @Html.HiddenFor(m => m.AttendeesScope, new { id = "attendeesScopeInput" })
+                <div class="md-chip-row mb-0">
+                    <button type="button" class="md-chip att-chip active" data-val="All ministers (24)">All ministers (24)</button>
+                    <button type="button" class="md-chip att-chip" data-val="Select ministers">Select ministers</button>
+                </div>
+            </div>
+
+            <div class="md-form-group mb-0">
+                <label class="md-form-label">Agenda</label>
+                @Html.TextAreaFor(m => m.Agenda, new { @class = "md-form-control", rows = 2 })
+            </div>
+        </div>
+
+        <div class="md-alert-warn">
+            &#9888; @Model.ClashMeetingsCount meetings of @Model.ClashMinistersCount ministers clash with this time.
+        </div>
+
+        <button type="button" class="md-btn-save w-100" data-bs-toggle="modal" data-bs-target="#overrideModal">
+            &#9873; Create meeting
+        </button>
+    }
+</div>
+
+<!-- Override Confirmation Modal -->
+<div class="modal fade" id="overrideModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content rounded-4 border-0 shadow p-2">
+            <div class="modal-body">
+                <div class="fw-bold fs-5 mb-2">&#8644;</div>
+                <h6 class="fw-bold mb-2">Override @Model.ClashMeetingsCount meetings?</h6>
+                <p class="small text-muted mb-3">
+                    @Model.ClashMeetingsCount meetings of @Model.ClashMinistersCount ministers will be replaced. Each minister, PA and Secretary will be alerted.
+                </p>
+                <div class="md-form-actions">
+                    <button type="button" class="md-btn-cancel" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmOverrideBtn" class="md-btn-save">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_PMBottomNav", "Cabinet")
+
+@section scripts {
+    <script>
+        (function () {
+            document.querySelectorAll('.att-chip').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.att-chip').forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    document.getElementById('attendeesScopeInput').value = btn.getAttribute('data-val');
+                });
+            });
+            var confirmBtn = document.getElementById('confirmOverrideBtn');
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', function () {
+                    document.getElementById('cabinetForm').submit();
+                });
+            }
+        })();
+    </script>
+}
+

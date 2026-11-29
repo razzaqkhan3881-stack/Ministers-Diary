@@ -1,0 +1,133 @@
+@model Ministers_Diary.Models.FutureAppointmentsViewModel
+@{
+    ViewBag.Title = "Future Appointments";
+    Layout = "~/Views/Shared/_MobileLayout.cshtml";
+    var filters = new[] { "All", "Pending", "Cancelled", "Rescheduled" };
+}
+
+<header class="md-topbar">
+    <div class="md-topbar-left">
+        <a href="@Url.Action("Index", "Dashboard")" class="md-back-btn" aria-label="Back">&lsaquo;</a>
+        <div>
+            <h1 class="md-topbar-title">Future appointments</h1>
+            <p class="md-topbar-sub">@Model.MinisterName &middot; @Model.TotalCount future appointments</p>
+        </div>
+    </div>
+    <span class="md-secure-pill">SECURE</span>
+</header>
+
+<div class="md-content">
+    <div class="md-card">
+        <div class="small fw-bold mb-2">@Model.DecidedCount of @Model.TotalCount decided</div>
+        <div class="d-grid gap-2" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="p-2 rounded-3 text-center" style="background:#fef3c7;">
+                <div class="fw-bold">@Model.PendingCount</div>
+                <div style="font-size:0.65rem;">Pending</div>
+            </div>
+            <div class="p-2 rounded-3 text-center" style="background:#fee2e2;">
+                <div class="fw-bold">@Model.CancelledCount</div>
+                <div style="font-size:0.65rem;">Cancelled</div>
+            </div>
+            <div class="p-2 rounded-3 text-center" style="background:#e0e7ff;">
+                <div class="fw-bold">@Model.RescheduledCount</div>
+                <div style="font-size:0.65rem;">Rescheduled</div>
+            </div>
+            <div class="p-2 rounded-3 text-center" style="background:#dbeafe;">
+                <div class="fw-bold">@Model.TransferredCount</div>
+                <div style="font-size:0.65rem;">Transferred</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="md-chip-row">
+        @foreach (var f in filters)
+        {
+            <a href="@Url.Action("FutureAppointments", "Admin", new { status = f })"
+               class="md-chip @(Model.StatusFilter == f ? "active" : "")">@f</a>
+        }
+    </div>
+
+    @using (Html.BeginForm("UpdateAppointments", "Admin", FormMethod.Post, new { id = "appointmentsForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="status" value="@Model.StatusFilter" />
+        <input type="hidden" name="actionType" id="apptActionType" value="Transferred" />
+
+        foreach (var item in Model.Appointments)
+        {
+            var statusClass = "md-tag-" + item.Status.ToLowerInvariant();
+            var prioClass = "md-tag-" + item.Priority.ToLowerInvariant();
+            <label class="md-user-card d-block" style="cursor:pointer;">
+                <div class="d-flex align-items-start gap-2">
+                    <input type="checkbox" name="selectedIds" value="@item.Id" class="mt-2 appt-checkbox" />
+                    <div class="md-date-box">
+                        <span class="md-date-day">@item.DayNumber</span>
+                        <span class="md-date-month">@item.MonthShort</span>
+                    </div>
+                    <div class="flex-grow-1">
+                        <span class="md-tag @statusClass mb-1">@item.Status</span>
+                        <div class="md-user-name">@item.Title</div>
+                        <div class="md-user-meta mb-1">@item.TimeAndVenue</div>
+                        <span class="md-tag @prioClass">@item.Priority</span>
+                    </div>
+                </div>
+            </label>
+        }
+
+        <div class="md-card d-flex align-items-center justify-content-between gap-2">
+            <span class="small text-muted" id="selectedCountLabel">0 selected</span>
+            <div class="d-flex gap-2">
+                <button type="submit" onclick="document.getElementById('apptActionType').value='Cancelled';" class="btn btn-sm btn-outline-danger rounded-pill">Cancel</button>
+                <button type="submit" onclick="document.getElementById('apptActionType').value='Rescheduled';" class="btn btn-sm btn-outline-primary rounded-pill">Reschedule</button>
+                <button type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#transferModal">Transfer</button>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Transfer Confirmation Modal -->
+<div class="modal fade" id="transferModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content rounded-4 border-0 shadow p-2">
+            <div class="modal-body">
+                <div class="fw-bold fs-5 mb-2">&#8644;</div>
+                <h6 class="fw-bold mb-2" id="transferModalTitle">Transfer selected appointments to Minister B?</h6>
+                <p class="small text-muted mb-3">They stay subject to availability and conflict checks.</p>
+                <div class="md-form-actions">
+                    <button type="button" class="md-btn-cancel" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmTransferBtn" class="md-btn-save">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_AdminBottomNav", "Ministers")
+
+@section scripts {
+    <script>
+        (function () {
+            var checkboxes = document.querySelectorAll('.appt-checkbox');
+            var countLabel = document.getElementById('selectedCountLabel');
+            var modalTitle = document.getElementById('transferModalTitle');
+
+            function updateCount() {
+                var count = document.querySelectorAll('.appt-checkbox:checked').length;
+                countLabel.textContent = count + ' selected';
+                modalTitle.textContent = 'Transfer ' + count + ' appointments to Minister B?';
+            }
+
+            checkboxes.forEach(function (cb) {
+                cb.addEventListener('change', updateCount);
+            });
+
+            var confirmBtn = document.getElementById('confirmTransferBtn');
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', function () {
+                    document.getElementById('apptActionType').value = 'Transferred';
+                    document.getElementById('appointmentsForm').submit();
+                });
+            }
+        })();
+    </script>
+}
