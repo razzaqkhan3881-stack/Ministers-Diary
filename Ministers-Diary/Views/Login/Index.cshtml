@@ -104,9 +104,11 @@
             var toggleBtn = document.getElementById('togglePasswordBtn');
             var pwdInput = document.getElementById('loginPassword');
             var emailInput = document.getElementById('loginEmail');
-            if (toggleBtn && pwdInput instanceof HTMLInputElement) {
+            if (toggleBtn) {
                 toggleBtn.addEventListener('click', function () {
-                    pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
+                    if (pwdInput instanceof HTMLInputElement) {
+                        pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
+                    }
                 });
             }
             document.querySelectorAll('.demo-role-btn').forEach(function (btn) {
