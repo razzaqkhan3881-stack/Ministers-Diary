@@ -1071,3 +1071,90 @@ body.md-body {
     display: block;
     color: inherit;
 }
+
+/* ==================== DESKTOP UI (>= 992px) ==================== */
+@media (min-width: 992px) {
+    body.md-body {
+        padding: 0;
+        background: var(--md-bg-slate);
+    }
+
+    .md-app-shell {
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .md-login-page {
+        justify-content: center;
+        align-items: center;
+        padding: 40px 24px;
+    }
+
+    .md-login-brand,
+    .md-login-welcome,
+    .md-login-helper,
+    .md-login-card,
+    .md-login-footer {
+        width: 100%;
+        max-width: 440px;
+    }
+
+    .md-topbar {
+        padding: 18px 40px;
+    }
+
+    .md-bottom-nav {
+        order: -1;
+        position: static;
+        display: flex;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 0 40px 10px;
+        background: var(--md-navy);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .md-nav-item {
+        flex-direction: row;
+        gap: 8px;
+        padding: 8px 14px;
+        font-size: 0.84rem;
+        border-top: none;
+        border-bottom: 2px solid transparent;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .md-nav-item.active {
+        border-top-color: transparent;
+        border-bottom-color: #60a5fa;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .md-content {
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 28px 32px 48px;
+    }
+
+    .md-stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .md-form-card,
+    .md-profile-hero {
+        max-width: 680px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .md-form-actions {
+        max-width: 680px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
