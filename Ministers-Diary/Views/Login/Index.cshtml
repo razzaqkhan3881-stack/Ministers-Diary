@@ -104,15 +104,19 @@
             var toggleBtn = document.getElementById('togglePasswordBtn');
             var pwdInput = document.getElementById('loginPassword');
             var emailInput = document.getElementById('loginEmail');
-            if (toggleBtn && pwdInput) {
+            if (toggleBtn && pwdInput instanceof HTMLInputElement) {
                 toggleBtn.addEventListener('click', function () {
                     pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
                 });
             }
             document.querySelectorAll('.demo-role-btn').forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    if (emailInput) emailInput.value = btn.getAttribute('data-email');
-                    if (pwdInput) pwdInput.value = btn.getAttribute('data-pwd');
+                    if (emailInput instanceof HTMLInputElement) {
+                        emailInput.value = btn.getAttribute('data-email') || '';
+                    }
+                    if (pwdInput instanceof HTMLInputElement) {
+                        pwdInput.value = btn.getAttribute('data-pwd') || '';
+                    }
                 });
             });
         })();
